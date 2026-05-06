@@ -1,0 +1,87 @@
+<nav class="bg-main text-white px-6 py-3 shadow-md sticky top-0 z-50 right-0 left-0" dir="ltr">
+  <div class="container mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <div routerLink="/home" class="text-4xl font-bold tracking-tight cursor-pointer">
+      VitalCore
+    </div>
+
+    <!-- Desktop Menu (Hidden on mobile) -->
+    <ul class="hidden md:flex items-center space-x-8 text-sm font-medium" dir="rtl">
+      <li>
+        <a (click)="scrollTo('homee')" [class.active]="activeSection === 'homee'" class="hover:text-gray-300 transition cursor-pointer text-xl">الرئيسية</a>
+      </li>
+      <li>
+        <a (click)="scrollTo('aboutus')" [class.active]="activeSection === 'aboutus'" class="hover:text-gray-300 transition cursor-pointer   text-xl">من نحن</a>
+      </li>
+      <li>
+        <a (click)="scrollTo('services')" [class.active]="activeSection === 'services'" class="hover:text-gray-300 transition cursor-pointer text-xl">خدماتنا</a>
+      </li>
+      <li>
+        <a (click)="scrollTo('contactus')" [class.active]="activeSection === 'contactus'" class="hover:text-gray-300 transition cursor-pointer text-xl">اتصل بنا</a>
+      </li>
+    </ul>
+
+    <!-- Actions Area -->
+    <div class="flex items-center space-x-2 md:space-x-4">
+      
+      <!-- Appointment Button (Hidden on very small screens if needed, or kept) -->
+      <button routerLink="/appointment" class="bg-white text-main cursor-pointer px-3 py-2 md:px-4 md:py-2 rounded flex items-center space-x-2 text-xs md:text-sm font-bold hover:bg-gray-100 transition duration-700 hover:text-sec">
+        <span class="hidden sm:inline">حجز موعد</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      </button>
+
+      @if(islogging) {
+      <div class="flex items-center">
+        <!-- Account Button -->
+        <button id="userDropdownButton1" data-dropdown-toggle="userDropdown1" type="button" #accountBtn class="cursor-pointer inline-flex items-center rounded-lg justify-center p-2 hover:bg-gray-700 text-sm font-medium text-white">
+          <svg class="w-5 h-5 md:me-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-width="2" d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          <span class="hidden md:inline">Account</span>
+          <svg class="w-4 h-4 ms-1 hidden md:inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-width="2" d="m19 9-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        <div id="userDropdown1" class="hidden z-20 w-48 md:w-56 divide-y divide-gray-100 rounded-lg bg-white shadow dark:bg-main">
+          <ul class="p-2 text-sm font-medium text-gray-900 dark:text-white text-right">
+            <li><a routerLink="/profile" class="cursor-pointer block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">الملف الشخصي</a></li>
+            <li><a routerLink="/feedback" class="cursor-pointer block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">قيم</a></li>
+            <li><a routerLink="/medical" class="cursor-pointer block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">التشخصيات السابقه</a></li>
+          </ul>
+          <div class="p-2">
+            <a (click)="signout()" class="block px-3 text-main py-2 text-right hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer">Sign Out</a>
+          </div>
+        </div>
+      </div>
+      } @else {
+      <button routerLink="/login" class="p-2 cursor-pointer border border-white rounded hover:bg-white hover:text-sec text-main bg-white transition duration-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      </button>
+      }
+
+      <!-- Mobile Menu Button (Hamburger) -->
+      <button data-collapse-toggle="mobile-menu" type="button" class="inline-flex items-center p-2 ms-1 text-sm text-white rounded-lg md:hidden hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-200">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Content -->
+  <div class="hidden md:hidden" id="mobile-menu">
+    <ul class="flex flex-col mt-4 space-y-2 pb-4 text-right" dir="rtl">
+      <li><a (click)="scrollTo('homee')" class="block py-2 px-3 hover:bg-gray-700 rounded text-xl">الرئيسية</a></li>
+      <li><a (click)="scrollTo('aboutus')" class="block py-2 px-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-xl">من نحن</a></li>
+      <li><a (click)="scrollTo('services')" class="block py-2 px-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-xl">خدماتنا</a></li>
+      <li><a (click)="scrollTo('contactus')" class="block py-2 px-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-xl">اتصل بنا</a></li>
+    </ul>
+  </div>
+</nav>

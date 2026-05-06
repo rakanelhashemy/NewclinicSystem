@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import 'ngx-toastr/toastr';
+@utility container{
+    margin: 0 auto;
+}
+@theme{
+      --breakpoint-xs: 30rem;
+    --color-main:rgba(39, 76, 119, 1);
+    --color-sec:rgba(96, 150, 186, 1);
+       --color-third:rgba(139, 140, 137, 1);
+}
+body{
+  font-family: "Cairo", sans-serif;
+
+
+}
+
+button{
+  cursor: pointer;
+}
+html{
+  scroll-behavior: smooth;
+}

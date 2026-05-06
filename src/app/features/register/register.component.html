@@ -1,0 +1,306 @@
+<section
+  class="min-h-screen bg-[url('https://images.unsplash.com/photo-1700832082152-0416a3ee5e60?q=80&w=873&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-no-repeat bg-center bg-[#00000066] bg-blend-overlay flex flex-col items-center justify-center p-4"
+>
+  <!-- Header -->
+  <div class="text-center mb-4">
+ <h1 class="text-3xl sm:text-4xl text-main mb-2 sm:mb-2">
+     <i class="fa-regular fa-heart"></i> عيادتي 
+    </h1>
+    <h2 class="text-2xl   text-main mt-2 sm:mt-3 mb-1 sm:mb-2">إنشاء حساب جديد</h2>
+    <p class="text-gray-500">انضم إلينا للحصول على رعاية صحية أفضل</p>
+  </div>
+
+  <!-- Card -->
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-3 sm:p-6">
+
+    <form [formGroup]="registerForm" (ngSubmit)="submitTheForm()"  class="space-y-2"  >
+
+      <!-- Name -->
+      <div>
+        <label class="block font-semibold text-main  mb-1 sm:mb-2">
+          الاسم الكامل
+        </label>
+
+        <input
+         [class]="{
+        'border-green-600' :(registerForm.get(`fullName`)?.valid &&registerForm.get(`fullName`)?.touched),
+       'border-red-800' :(registerForm.get(`fullName`)?.invalid&&registerForm.get(`fullName`)?.touched)
+      }"
+        formControlName="fullName"
+          type="text"
+          placeholder="Enter Your Name"
+          class="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm  border border-gray-300  focus:outline-none  transition "
+ dir="ltr"        />
+      </div>
+
+      
+      @if (registerForm.get("fullName")?.invalid &&registerForm.get("fullName")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only ">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+           
+            @if (registerForm.get("fullName")?.hasError("required")) {
+               <li class="ms-4" >Full name is required.</li>
+            }
+            @else if(registerForm.get("fullName")?.hasError("minlength"))
+           {
+             <li class="ms-4">Name must be at least 3 characters</li>
+           }
+		
+          </ul>
+        </div>
+      </div>
+      }
+
+      
+      <!-- Email -->
+      <div>
+        <label class="block font-semibold text-main  mb-1 sm:mb-2">
+          البريد الإلكتروني
+        </label>
+
+        <input
+ dir="ltr"        [class]="{
+        'border-green-600':(registerForm.get(`email`)?.valid &&registerForm.get(`email`)?.touched),
+        'border-red-800' :(registerForm.get(`email`)?.invalid&&registerForm.get(`email`)?.touched)
+      }"
+          type="email"
+          formControlName ="email"
+          placeholder="your@email.com"
+        
+          class="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm  border border-gray-300  focus:outline-none  transition"
+        />
+      </div>
+
+         
+      @if (registerForm.get("email")?.invalid &&registerForm.get("email")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+           
+            @if (registerForm.get("email")?.hasError("required")) {
+               <li class="ms-4">Full email is required.</li>
+            }
+            @else if(registerForm.get("email")?.hasError("email"))
+           {
+            <li class="ms-4">Please enter a valid email address.</li>
+           }
+		
+          </ul>
+        </div>
+      </div>
+      }
+      <!-- Phone -->
+      <div>
+        <label class="block font-semibold text-main  mb-1 sm:mb-2">
+          رقم الجوال
+        </label>
+
+        <input
+      [class]="{
+        'border-green-600' :(registerForm.get(`number`)?.valid &&registerForm.get(`number`)?.touched),
+       'border-red-800' :(registerForm.get(`number`)?.invalid&&registerForm.get(`number`)?.touched)
+      }"
+          type="tel"
+          placeholder="+201550751181"
+         formControlName ="phoneNumber"
+          class="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm  border border-gray-300  focus:outline-none  transition  "
+ dir="ltr"        />
+      </div>
+    @if (registerForm.get("phoneNumber")?.invalid &&registerForm.get("phoneNumber")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle "
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2  list-disc list-outside space-y-1 ps-2.5  " >
+           
+            @if (registerForm.get("phoneNumber")?.hasError("required")) {
+               <li class="ms-4"> phoneNumber Is Required.</li>
+            }
+            @else if(registerForm.get("phoneNumber")?.hasError("pattern"))
+           {
+             <li class="ms-4 ">Your phoneNumber Is Invalid</li>
+           }
+		
+          </ul>
+        </div>
+      </div>
+      }
+      <!-- Password -->
+      <div class="relative">
+        <label class="block font-semibold text-main  mb-1 sm:mb-2">
+          كلمة المرور
+        </label>
+
+        <input
+ dir="ltr"    
+     #paas
+        [class]="{
+         'border-green-600' :(registerForm.get(`password`)?.valid &&registerForm.get(`password`)?.touched),
+        'border-red-800'  :(registerForm.get(`password`)?.invalid&&registerForm.get(`password`)?.touched)
+      }"
+          type="password"
+          placeholder="••••••"
+        formControlName="password"
+          class="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm  border border-gray-300  focus:outline-none  transition "
+        />
+        <span  (click)="isShow(paas)" class=" text-sec absolute translate-y-1/4  cursor-pointer  top-1/2 right-3 " > 
+ <i  class="fas" [class]=" show ?'fa-eye' :'fa-eye-slash'"></i>
+        </span>
+      </div>
+
+  @if (registerForm.get("password")?.invalid &&registerForm.get("password")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+           
+            @if (registerForm.get("password")?.hasError("required")) {
+               <li class="ms-4"> password Is Required.</li>
+            }
+            @else if(registerForm.get("password")?.hasError("pattern"))
+           {
+          <li class="ms-4">Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special</li>
+           }
+		
+          </ul>
+        </div>
+      </div>
+      }
+
+      <!-- Confirm Password -->
+      <div  class="relative">
+        <label class="block font-semibold text-main  mb-1 sm:mb-2">
+          تأكيد كلمة المرور
+        </label>
+
+
+      
+
+        <input #paas2
+ dir="ltr"        [class]="{
+      'border-green-600'  :(registerForm.get(`repassword`)?.valid &&registerForm.get(`repassword`)?.touched),
+      'border-red-800':(registerForm.get(`repassword`)?.invalid&&registerForm.get(`repassword`)?.touched)
+      }"
+          type="password"
+          placeholder="••••••"
+         formControlName="repassword"
+          class="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm  border border-gray-300  focus:outline-none  transition "
+        />
+               <span (click)="isShow2(paas2)"  class=" text-sec absolute translate-y-1/4  cursor-pointer  top-1/2 start-4 " > 
+ <i class="fas" [class]=" show2 ?'fa-eye' :'fa-eye-slash'"></i>
+        </span>
+      </div>
+
+    @if (registerForm.get("repassword")?.invalid &&registerForm.get("repassword")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+           
+            @if (registerForm.get("repassword")?.hasError("required")) {
+               <li class="ms-4"> password Is Required.</li>
+            }
+            @else if(registerForm.get("repassword")?.hasError("mismatch"))
+           {
+          <li class="ms-4">Passwords do not match.</li>
+           }
+		
+          </ul>
+        </div>
+      </div>
+      }
+
+
+      <!-- Terms -->
+      <div class="flex items-center gap-2  ">
+        <input
+ dir="ltr"    
+          type="checkbox"
+          formControlName="checkbox"
+          id="terms"
+          class="w-4 h-4  border-gray-300 rounded-xs text-main"
+        />
+
+        <label for="terms" class="text-sm text-gray-700">
+          أوافق على الشروط والأحكام و سياسة الخصوصية
+        </label>
+      </div>
+  @if (registerForm.get("checkbox")?.invalid &&registerForm.get("checkbox")?.touched) {
+        	     <div
+        class="flex p-2 mb-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+           
+            @if (registerForm.get("checkbox")?.hasError("required")) {
+               <li class="ms-4"> checkbox Is Required.</li>
+            }
+        
+          </ul>
+        </div>
+      </div>
+      }
+      <!-- Create Account -->
+      <button
+        type="submit"
+    
+        class="w-full bg-main hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition"
+      >
+       
+    إنشاء حساب
+       @if (loading) {
+        <i class="fas fa-spinner fa-spin"></i>
+      }
+      </button>
+
+      <!-- OR -->
+      <div class="relative my-4 sm:my-2">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-main"></div>
+        </div>
+
+        <div class="relative flex justify-center text-lg ">
+          <span class="px-4 bg-white text-main font-semibold">OR</span>
+        </div>
+      </div>
+      <!-- Google -->
+      <button
+        type="button"
+        class="w-full flex items-center justify-center gap-3 mb-5 bg-white border border-gray-300 hover:text-sec  text-main  font-medium py-2.5 sm:py-3 px-4 text-sm  rounded-lg transition duration-500"
+      >
+        التسجيل بواسطة جوجل
+
+   
+      </button>
+
+
+      <!-- Login -->
+      <div class="text-center text-sm text-sec mt-4">
+        لديك حساب بالفعل؟
+        <a class="text-main font-medium" routerLink="/login">
+          تسجيل الدخول
+        </a>
+      </div>
+
+    </form>
+  </div>
+</section>

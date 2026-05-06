@@ -1,0 +1,66 @@
+<app-navbarnew></app-navbarnew>
+<div class="checkout-wrapper">
+  <div class="checkout-card">
+    
+    <!-- Header: Icon & Trust Info -->
+    <header class="card-header">
+      <div class="lock-icon-container">
+        <!-- Modern Lock Icon (Heroicons) -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="lock-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+      </div>
+      <h1 class="main-title">Secure Checkout</h1>
+      <p class="order-ref">Order: <span>#{{ orderId }}</span></p>
+    </header>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+      <label class="input-label" for="card-element">Card Details</label>
+      
+      <!-- The container where Stripe mounts the element -->
+      <div class="soft-input-container">
+        <div id="card-element" class="stripe-element-mount"></div>
+      </div>
+      
+      <!-- Optional: Container for real-time validation errors -->
+      <div id="card-errors" role="alert" class="validation-error"></div>
+    </section>
+
+    <!-- Action Button -->
+    <footer class="card-footer">
+      <button 
+        class="pay-button" 
+        [ngClass]="{ 'is-loading': loading }"
+        [disabled]="loading || !stripe"
+        (click)="payNow()">
+        
+        <!-- Default State -->
+        <div class="button-content default-state" *ngIf="!loading">
+          <span>Pay Now</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="arrow-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+
+        <!-- Loading State -->
+        <div class="button-content loading-state" *ngIf="loading">
+          <svg class="spinner" viewBox="0 0 50 50">
+            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+          </svg>
+          <span>Processing...</span>
+        </div>
+      </button>
+
+      <!-- Trust Badges -->
+      <div class="security-badges">
+        <p>Verified Secure Connection</p>
+        <div class="badge-row">
+          <span class="badge">PCI-DSS</span>
+          <span class="badge">256-bit SSL</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>

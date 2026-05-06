@@ -1,0 +1,10 @@
+input {
+    cursor: pointer;
+
+}
+
+/* في المتصفحات الحديثة، الـ Appearance بيساعدنا نتحكم أكتر */
+input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+}
